@@ -1,0 +1,31 @@
+digraph BioVision {
+ graph [bgcolor="#ffffff", rankdir=TB, splines=ortho, pad=0.25, nodesep=0.40, ranksep=0.36, fontname="DejaVu Sans", dpi=180, label="BioVision | MATLAB training to browser inference", labelloc=t, fontsize=19, fontcolor="#182c46"];
+ node [shape=box, style="rounded,filled", fillcolor="#eef4fc", color="#b3c8e2", penwidth=1.5, fontname="DejaVu Sans", fontsize=12, fontcolor="#1c3550", margin="0.20,0.12"];
+ edge [color="#728aa5", arrowsize=0.6, penwidth=1.5];
+ subgraph cluster_train {
+  label="OFFLINE | MATLAB"; fontname="DejaVu Sans Bold"; fontsize=13; color="#a4c0e3"; style=rounded;
+  data [label="Labelled eye images\nopen/  •  closed/"];
+  pre [label="Grayscale • 64 × 64 • CLAHE\nAugmentation ×6"];
+  hog [label="HOG feature extraction\n1,764 predictors"];
+  fit [label="Standardized Gaussian SVM\n5-fold model selection + posterior"];
+  model [label="BioVisionSVM.mat\nOriginal trained classifier", fillcolor="#d9eaf9"];
+  data -> pre -> hog -> fit -> model;
+ }
+ subgraph cluster_web {
+  label="LOCAL INFERENCE | Python + Flask + browser"; fontname="DejaVu Sans Bold"; fontsize=13; color="#9ccbc7"; style=rounded;
+  capture [label="Webcam or image upload", fillcolor="#e8f6f3", color="#a3c9c1"];
+  locate [label="OpenCV face / eye localization\nLast-known-eye tracking", fillcolor="#e8f6f3", color="#a3c9c1"];
+  proc [label="CLAHE • gamma • 64 × 64\nMATLAB-compatible HOG", fillcolor="#e8f6f3", color="#a3c9c1"];
+  svm [label="Evaluate exported RBF-SVM\nLabel + calibrated posterior", fillcolor="#d2eee6", color="#88b7a9"];
+  result [label="3-frame majority vote\nDashboard • beep • CSV", fillcolor="#e8f6f3", color="#a3c9c1"];
+  capture -> locate -> proc -> svm -> result;
+ }
+ {rank=same; data;capture}
+ {rank=same; pre;locate}
+ {rank=same; hog;proc}
+ {rank=same; fit;svm}
+ {rank=same; model;result}
+ export [label="BioVisionExport.mat\nNumeric SVM parameters\n+ MATLAB reference cases", fillcolor="#fff2d9",color="#dec38b"];
+ model -> export;
+ export -> svm [constraint=false];
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioVision | Driver Alertness Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><span class="iris"></span></span>
+        <div><strong>BioVision<span class="brand-dot">.</span></strong><small>INTELLIGENT VISION</small></div>
+      </div>
+      <div class="nav-heading">WORKSPACE</div>
+      <a class="nav-item selected" href="#workspace"><span class="nav-icon">▦</span> Live monitor</a>
+      <a class="nav-item" href="#insights"><span class="nav-icon">◷</span> Session activity</a>
+      <a class="nav-item" href="#details"><span class="nav-icon">◈</span> Model details</a>
+      <div class="sidebar-bottom">
+        <div class="side-status"><span class="dot" id="sideDot"></span><span id="sideStatus">Checking model...</span></div>
+        <div class="side-footer">A local-first driver monitoring prototype.<br>No webcam frames stored.</div>
+      </div>
+    </aside>
+    <main id="workspace" class="content">
+      <header class="topbar">
+        <div class="breadcrumbs">PROJECTS <span>/</span> <strong>BIOVISION</strong></div>
+        <div class="top-right"><span id="dateText"></span><span class="top-avatar">BV</span></div>
+      </header>
+      <div class="page-title">
+        <div><div class="eyebrow">VISION INTELLIGENCE PLATFORM <span class="tag">v1.3.1 · MATLAB HOG</span></div>
+          <h1>Driver Alertness Monitor</h1>
+          <p>Real-time eye-state analysis powered by your MATLAB-trained support vector machine.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-subtle" id="resetBtn" type="button">↺ &nbsp;Reset session</button>
+          <button class="btn btn-dark" id="exportBtn" type="button">↓ &nbsp;Export report</button>
+        </div>
+      </div>
+
+      <div id="setupWarning" class="notice" hidden><span class="notice-icon">!</span><span id="setupText">Model setup required.</span><a href="#details">Setup details ↓</a></div>
+      <div class="stats-row">
+        <article class="stat-card"><div class="stat-top">EYE STATUS <span class="stat-icon blue">◉</span></div><div class="stat-value" id="eyeStatus">—</div><div class="stat-caption" id="eyeSub">Not monitoring</div></article>
+        <article class="stat-card"><div class="stat-top">PREDICTION CONFIDENCE <span class="stat-icon purple">⌁</span></div><div class="stat-value" id="confValue">—</div><div class="stat-caption">Calibrated SVM posterior, if available</div></article>
+        <article class="stat-card"><div class="stat-top">CLOSED-EYE FRAMES <span class="stat-icon orange">◷</span></div><div class="stat-value" id="closedValue">0</div><div class="stat-caption">Frames in current session</div></article>
+        <article class="stat-card"><div class="stat-top">PROCESSING TIME <span class="stat-icon green">⚡</span></div><div class="stat-value" id="latencyValue">—</div><div class="stat-caption">Per inference · milliseconds</div></article>
+      </div>
+
+      <section class="monitor-grid">
+        <article class="card camera-card">
+          <div class="card-head"><div><h2>Live camera feed</h2><p>Face and eye tracking in real time</p></div><div class="live-pill" id="livePill"><span class="dot"></span> IDLE</div></div>
+          <div class="camera-stage" id="cameraStage">
+            <video id="video" autoplay playsinline muted hidden></video>
+            <canvas id="display" width="640" height="480"></canvas>
+            <div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-icon">▣</div><strong>Camera is ready to connect</strong><span>Select “Start camera” to begin monitoring</span></div>
+            <div class="video-badge">LIVE ANALYSIS <span class="video-badge-light"></span></div>
+            <div class="video-fps" id="frameInfo">640 × 480 &nbsp;·&nbsp; OFFLINE</div>
+          </div>
+          <div class="camera-toolbar">
+            <div class="camera-controls">
+              <button id="startBtn" type="button" class="btn btn-primary">◉ &nbsp;Start camera</button>
+              <button id="stopBtn" type="button" class="btn btn-subtle" disabled>■ &nbsp;Stop</button>
+              <label for="upload" class="btn btn-subtle upload-btn">↑ &nbsp;Test image</label>
+              <input type="file" id="upload" accept="image/*" hidden>
+            </div>
+            <label class="toggle-label" title="A soft beep sounds on a closed-eye detection, limited to once per 1.5 seconds"><input id="soundToggle" type="checkbox" checked><span class="toggle-track"></span> Alarm on</label>
+          </div>
+          <p class="camera-hint">Browser audio activates after your first click. An eye-closed verdict triggers a brief beep; normal blinks may also trigger one. This is a demonstration, not a safety-certified driver warning system.</p>
+        </article>
+        <div class="right-panel">
+          <article class="card verdict-card" id="verdictCard">
+            <div class="card-head"><div><h2>Live verdict</h2><p>Based on the last 3 valid eye classifications</p></div><span class="live-analysis-icon">⌁</span></div>
+            <div class="verdict-center"><span class="verdict-symbol" id="verdictSymbol">◌</span><div id="verdictTitle" class="verdict-title">Awaiting input</div><p id="verdictDescription">Start your camera to begin eye-state analysis.</p></div>
+            <div class="verdict-bottom"><span>ANALYSIS ENGINE</span><strong>HOG + RBF SVM</strong></div>
+          </article>
+          <article class="card processing-card">
+            <div class="card-head compact"><div><h2>Image processing</h2><p>Live preprocessing previews</p></div></div>
+            <div class="preview-grid">
+              <div class="preview-item"><div class="preview-image"><img id="enhancedImg" alt="Enhanced eye preview"><span class="empty-preview" id="enhancedEmpty">No eye detected</span></div><strong>Enhanced eye</strong><small>CLAHE + gamma</small></div>
+              <div class="preview-item"><div class="preview-image"><img id="processedImg" alt="Preprocessed 64 by 64 eye"><span class="empty-preview" id="processedEmpty">No image yet</span></div><strong>HOG input</strong><small>64 × 64 + CLAHE</small></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="bottom-grid" id="insights">
+        <article class="card history-card">
+          <div class="card-head"><div><h2>Detection history</h2><p>Most recent predictions in this session</p></div><span class="muted-label" id="frameCounter">0 FRAMES</span></div>
+          <div class="table-wrap"><table><thead><tr><th>FRAME</th><th>TIME</th><th>VERDICT</th><th>CONFIDENCE</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty-table">Session data will appear here once monitoring starts.</td></tr></tbody></table></div>
+        </article>
+        <article class="card about-card" id="details">
+          <div class="card-head"><div><h2>System information</h2><p>Model and runtime readiness</p></div></div>
+          <div class="detail-line"><span>MODEL</span><strong>MATLAB RBF-SVM</strong></div>
+          <div class="detail-line"><span>TRAINED FEATURE TYPE</span><strong>HOG · 1764 dimensions</strong></div>
+          <div class="detail-line"><span>PROCESSING SIZE</span><strong>64 × 64 px</strong></div>
+          <div class="detail-line"><span>MATLAB EXPORT</span><strong id="exportStatus">Checking...</strong></div>
+          <div class="detail-line"><span>MODEL PARITY</span><strong id="parityStatus">Unknown</strong></div>
+          <p class="camera-hint">The MATLAB-trained SVM is used for classification. MATLAB HOG numerical parity is checked, but OpenCV enhancement is approximate. Experimental predictions must not be used for actual vehicle safety.</p>
+          <div class="detail-line"><span>ALARM</span><strong>Browser sound</strong></div>
+          <div class="detail-help" id="detailHelp">A Python-readable model export is required for inference.</div>
+        </article>
+      </section>
+      <footer class="footer"><span>BioVision · Drowsiness Detection Prototype</span><span>Shreeya Joshi · Shubhan S. Telang</span></footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Browser UI test was attempted, but the Chromium executable was unavailable in the packaging environment.
+The Flask development server started and the actual /api/status endpoint responded successfully.
+API/unit tests were completed separately (see test-run.txt). Actual browser rendering, webcam access,
+audibility of the beep, and Windows installation were not verified here.

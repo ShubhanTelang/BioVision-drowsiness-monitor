@@ -1,0 +1,16 @@
+test_constant_image_hog_is_finite (test_biovision.ModelTests.test_constant_image_hog_is_finite) ... ok
+test_full_pipeline_reference_agreement (test_biovision.ModelTests.test_full_pipeline_reference_agreement) ... ok
+test_matlab_hog_on_identical_input (test_biovision.ModelTests.test_matlab_hog_on_identical_input) ... ok
+test_model_dimensions_and_calibration (test_biovision.ModelTests.test_model_dimensions_and_calibration) ... ok
+test_original_svm_reference_labels (test_biovision.ModelTests.test_original_svm_reference_labels) ... ok
+test_blank_image_no_eye_and_reset_export (test_biovision.WebTests.test_blank_image_no_eye_and_reset_export) ... ok
+test_home_and_assets (test_biovision.WebTests.test_home_and_assets) ... ok
+test_invalid_upload (test_biovision.WebTests.test_invalid_upload) ... ok
+test_model_status (test_biovision.WebTests.test_model_status) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.580s
+
+OK
+[BioVision] Exported MATLAB SVM loaded:  (8110, 1764)
+[BioVision] Parity result: {'selected_extractor': 'matlab_compatible', 'parity': 'experimental', 'reason': 'MATLAB HOG matches numerically and the trained SVM agrees on all four reference labels. However, Python CLAHE differs from MATLAB and full-pipeline features are NOT numerically identical; live results are EXPERIMENTAL. Test diverse camera images before relying on alarms.', 'n_samples': 4, 'n_classes': 2, 'max_image_mae': 0.01519, 'max_matlab_image_hog_relative_error': 2.08e-07, 'max_hog_relative_error': 0.079774, 'max_margin_delta': 0.09855, 'matlab_svm_labels_match': True, 'full_pipeline_labels_match': True, 'errors': []}

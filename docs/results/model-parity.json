@@ -1,0 +1,93 @@
+{
+  "scope": "Four exported reference cases, not an independent accuracy study.",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "versions": {
+    "Flask": "3.1.3",
+    "numpy": "1.26.4",
+    "scipy": "1.17.0",
+    "opencv-python": "4.10.0.84",
+    "Pillow": "13.0.0"
+  },
+  "svm": {
+    "shape": [
+      8110,
+      1764
+    ],
+    "class_order": [
+      "open",
+      "closed"
+    ],
+    "kernel": "gaussian",
+    "kernel_scale": 46.88420486450195,
+    "calibrated": true
+  },
+  "diagnostics": {
+    "selected_extractor": "matlab_compatible",
+    "parity": "experimental",
+    "reason": "MATLAB HOG matches numerically and the trained SVM agrees on all four reference labels. However, Python CLAHE differs from MATLAB and full-pipeline features are NOT numerically identical; live results are EXPERIMENTAL. Test diverse camera images before relying on alarms.",
+    "n_samples": 4,
+    "n_classes": 2,
+    "max_image_mae": 0.01519,
+    "max_matlab_image_hog_relative_error": 2.08e-07,
+    "max_hog_relative_error": 0.079774,
+    "max_margin_delta": 0.09855,
+    "matlab_svm_labels_match": true,
+    "full_pipeline_labels_match": true,
+    "errors": []
+  },
+  "cases": [
+    {
+      "case": 1,
+      "folder_class": "open",
+      "matlab_label": "open",
+      "python_exact_hog_label": "open",
+      "python_full_pipeline_label": "open",
+      "matlab_label_posterior": 0.9999996423721313,
+      "same_input_hog_relative_l2": 1.928767592439612e-07,
+      "full_pipeline_hog_relative_l2": 0.07977379371333254,
+      "normalized_pixel_mae": 0.015190333946078431,
+      "full_pipeline_margin_delta": 0.0985539244366076,
+      "python_full_pipeline_confidence_percent": 99.99993127463324
+    },
+    {
+      "case": 2,
+      "folder_class": "open",
+      "matlab_label": "open",
+      "python_exact_hog_label": "open",
+      "python_full_pipeline_label": "open",
+      "matlab_label_posterior": 0.9983305335044861,
+      "same_input_hog_relative_l2": 2.078623074328718e-07,
+      "full_pipeline_hog_relative_l2": 0.04933264969962674,
+      "normalized_pixel_mae": 0.01124100030637255,
+      "full_pipeline_margin_delta": 0.055535778621673804,
+      "python_full_pipeline_confidence_percent": 99.76058096486427
+    },
+    {
+      "case": 3,
+      "folder_class": "closed",
+      "matlab_label": "closed",
+      "python_exact_hog_label": "closed",
+      "python_full_pipeline_label": "closed",
+      "matlab_label_posterior": 0.9965381622314453,
+      "same_input_hog_relative_l2": 2.0247469552731263e-07,
+      "full_pipeline_hog_relative_l2": 0.07402637674328069,
+      "normalized_pixel_mae": 0.012675206801470587,
+      "full_pipeline_margin_delta": 0.0450129160092001,
+      "python_full_pipeline_confidence_percent": 99.74055493441833
+    },
+    {
+      "case": 4,
+      "folder_class": "closed",
+      "matlab_label": "closed",
+      "python_exact_hog_label": "closed",
+      "python_full_pipeline_label": "closed",
+      "matlab_label_posterior": 0.9953092932701111,
+      "same_input_hog_relative_l2": 1.9893508520934718e-07,
+      "full_pipeline_hog_relative_l2": 0.048621194407276344,
+      "normalized_pixel_mae": 0.010922181372549019,
+      "full_pipeline_margin_delta": 0.024062866955316897,
+      "python_full_pipeline_confidence_percent": 99.59760496988434
+    }
+  ]
+}

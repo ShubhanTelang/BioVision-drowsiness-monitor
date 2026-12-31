@@ -1,0 +1,31 @@
+# Python environments, caches and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Private raw eye training images, captures and live session logs
+data/open/
+data/closed/
+data/private/
+open/
+closed/
+facecapture/
+eyecapture/
+runs/
+training-output/
+biovision_session*.csv
+models/*.npz
+
+# The two original .mat model files are intentionally tracked in this
+# private research repository so that a fresh clone is runnable.
